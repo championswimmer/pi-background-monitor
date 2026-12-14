@@ -1,3 +1,7 @@
+## [1.5.0]
+
+- [#16](https://github.com/championswimmer/pi-background-monitor/pull/16) feat: add compact per-version PR changelogs
+
 ## [1.4.3]
 
 - [Compare v1.4.2...v1.4.3](https://github.com/championswimmer/pi-background-monitor/compare/v1.4.2...v1.4.3)
