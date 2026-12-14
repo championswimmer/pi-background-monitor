@@ -30,13 +30,15 @@
   "files": [
     "dist",
     "docs",
-    "README.md"
+    "README.md",
+    "CHANGELOG.txt"
   ],
   "pi": {
     "extensions": [
       "./dist/index.js"
     ],
-    "image": "https://raw.githubusercontent.com/championswimmer/pi-background-monitor/main/assets/banner.png"
+    "image": "https://raw.githubusercontent.com/championswimmer/pi-background-monitor/main/assets/banner.png",
+    "changelogPath": "./CHANGELOG.txt"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs => { for (const f of fs.readdirSync('dist')) if (f.endsWith('.d.ts') && f !== 'index.d.ts') fs.unlinkSync('dist/' + f); for (const f of ['capture.mjs', 'text.mjs']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
@@ -46,7 +48,10 @@
     "format": "biome format --write src tests",
     "test": "tsx --test tests/*.test.ts",
     "prepack": "npm run build",
-    "prepublishOnly": "npm run build && npm run check && npm run lint && npm test"
+    "prepublishOnly": "npm run build && npm run check && npm run lint && npm test",
+    "changelog:generate": "node scripts/generate-changelog.mjs --history-only",
+    "changelog:check": "node scripts/generate-changelog.mjs --history-only --check",
+    "version": "node scripts/generate-changelog.mjs && git add CHANGELOG.txt"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=1.5.0",
